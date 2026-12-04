@@ -22,7 +22,7 @@ jobs:
           xcodebuild \
             -project ios/OpenTVRemote.xcodeproj \
             -scheme OpenTVRemote \
-            -configuration Release \
+            -configuration Debug \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             -quiet \
@@ -30,13 +30,13 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
-            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=120' \
+            OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=300' \
             build
 
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          cp -r build/Build/Products/Debug-iphoneos/*.app Payload/
           zip -r OpenTVRemote.ipa Payload
 
       - name: Upload IPA
